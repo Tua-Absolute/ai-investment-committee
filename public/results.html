@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Results · AI Investment Committee</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230d1420%22/%3E%3Cg%20transform%3D%22translate%283%203%29%20scale%28.8125%29%22%20color%3D%22%23d4a843%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M4.5%202.8h8.6a2%202%200%200%201%202%202v3.8a2%202%200%200%201-2%202H8.6l-2.9%202.6v-2.6h-1.2a2%202%200%200%201-2-2V4.8a2%202%200%200%201%202-2z%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M27.5%206.4h-8.6a2%202%200%200%200-2%202v3.8a2%202%200%200%200%202%202h4.5l2.9%202.6v-2.6h1.2a2%202%200%200%200%202-2V8.4a2%202%200%200%200-2-2z%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%229.1%22%20cy%3D%2218.6%22%20r%3D%223.1%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M2.4%2029.6c0-3.9%202.3-6.3%205.3-6.3s5.3%202.4%205.3%206.3z%22%20fill%3D%22currentColor%22/%3E%3Ccircle%20cx%3D%2222.9%22%20cy%3D%2220.4%22%20r%3D%223.1%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M29.6%2029.6c0-3.6-2.3-5.6-5.3-5.6s-5.3%202-5.3%205.6z%22%20fill%3D%22currentColor%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <link rel="stylesheet" href="/results.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M4.5 2.8h8.6a2 2 0 0 1 2 2v3.8a2 2 0 0 1-2 2H8.6l-2.9 2.6v-2.6h-1.2a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M27.5 6.4h-8.6a2 2 0 0 0-2 2v3.8a2 2 0 0 0 2 2h4.5l2.9 2.6v-2.6h1.2a2 2 0 0 0 2-2V8.4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.1" cy="18.6" r="3.1" fill="currentColor"/><path d="M2.4 29.6c0-3.9 2.3-6.3 5.3-6.3s5.3 2.4 5.3 6.3z" fill="currentColor"/><circle cx="22.9" cy="20.4" r="3.1" fill="currentColor"/><path d="M29.6 29.6c0-3.6-2.3-5.6-5.3-5.6s-5.3 2-5.3 5.6z" fill="currentColor"/></svg></div>
+      <div>
+        <h1>Committee Results</h1>
+        <p class="tag">Every session, scored blind. Does the argument win, or the model?</p>
+      </div>
+    </div>
+    <a class="back" href="/">← Back to the committee</a>
+  </header>
+
+  <main>
+    <div class="filters">
+      <label><input type="checkbox" id="f-demo" /> Include demo runs</label>
+      <span class="spacer"></span>
+      <button class="ghost small" id="refresh">Refresh</button>
+      <button class="ghost small" id="csv">Export CSV</button>
+    </div>
+
+    <div id="error" class="banner error" hidden></div>
+    <div id="empty" class="empty" hidden>
+      <b>No sessions logged yet.</b> Run the committee and each finished session appears here automatically.
+      Tip: run a ticker, then click <i>Swap seats &amp; rerun</i> to create a swap pair.
+    </div>
+
+    <section id="tiles" class="tiles"></section>
+
+    <section class="grid2">
+      <article class="panel">
+        <h2>Who wins the argument?</h2>
+        <p class="sub">Cross-model sessions only (Claude, Gemini, GPT). The winner is whichever analyst the blind judges scored higher.</p>
+        <div id="h2h"></div>
+        <table class="mini" id="avgscore"></table>
+      </article>
+      <article class="panel">
+        <h2>Who sticks to the facts?</h2>
+        <p class="sub">Share of cited figures the Compliance Officer verified or found correctly derived from the data.</p>
+        <div id="accuracy"></div>
+      </article>
+    </section>
+
+    <section class="grid2">
+      <article class="panel">
+        <h2>Which side wins?</h2>
+        <p class="sub">All sessions, including Claude-vs-Claude controls. A strong lean here means the <i>side</i> matters, not the model.</p>
+        <div id="sides"></div>
+      </article>
+      <article class="panel">
+        <h2>What does the committee decide?</h2>
+        <p class="sub">Final Portfolio Manager decisions across all sessions.</p>
+        <div id="decisions"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Swap-pair test</h2>
+      <p class="sub">Same ticker and mandate, run with the models in both seats (latest of each). If the same <b>side</b> wins both times, the argument decided it. If the same <b>model</b> wins both times, the model did.</p>
+      <div class="tablewrap"><table class="data" id="pairs"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>All sessions</h2>
+      <div class="tablewrap"><table class="data" id="runs"></table></div>
+    </section>
+  </main>
+
+  <footer class="foot">Educational simulation for a FinTech &amp; AI Applications course. Not investment advice.</footer>
+  <script type="module" src="/results.js"></script>
+</body>
+</html>

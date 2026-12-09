@@ -1,0 +1,13 @@
+{
+  "name": "ai-investment-committee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A multi-agent AI investment committee: Bull, Bear, Risk Officer and Portfolio Manager agents (powered by Claude) debate a stock and issue a decision memo.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/agent.js": {
+      "maxDuration": 60
+    },
+    "api/audit.js": {
+      "maxDuration": 60
+    },
+    "api/market.js": {
+      "maxDuration": 20
+    },
+    "api/results.js": {
+      "maxDuration": 15
+    },
+    "api/keepalive.js": {
+      "maxDuration": 10
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "17 14 * * *"
+    }
+  ]
+}

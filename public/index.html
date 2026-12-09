@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Investment Committee</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230d1420%22/%3E%3Cg%20transform%3D%22translate%283%203%29%20scale%28.8125%29%22%20color%3D%22%23d4a843%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M4.5%202.8h8.6a2%202%200%200%201%202%202v3.8a2%202%200%200%201-2%202H8.6l-2.9%202.6v-2.6h-1.2a2%202%200%200%201-2-2V4.8a2%202%200%200%201%202-2z%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M27.5%206.4h-8.6a2%202%200%200%200-2%202v3.8a2%202%200%200%200%202%202h4.5l2.9%202.6v-2.6h1.2a2%202%200%200%200%202-2V8.4a2%202%200%200%200-2-2z%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%229.1%22%20cy%3D%2218.6%22%20r%3D%223.1%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M2.4%2029.6c0-3.9%202.3-6.3%205.3-6.3s5.3%202.4%205.3%206.3z%22%20fill%3D%22currentColor%22/%3E%3Ccircle%20cx%3D%2222.9%22%20cy%3D%2220.4%22%20r%3D%223.1%22%20fill%3D%22currentColor%22/%3E%3Cpath%20d%3D%22M29.6%2029.6c0-3.6-2.3-5.6-5.3-5.6s-5.3%202-5.3%205.6z%22%20fill%3D%22currentColor%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/extra.css" />
+  <style>
+    /* While the data packet loads (intro hidden, debate feed still empty) */
+    #intro[hidden] ~ #feed:empty::before { content: 'Gathering market data and news from Finnhub, Marketaux and the SEC\2026'; display: block; margin-top: 22px; color: var(--muted); font-style: italic; animation: pulse-text 1.4s ease-in-out infinite; }
+    @keyframes pulse-text { 50% { opacity: .45; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M4.5 2.8h8.6a2 2 0 0 1 2 2v3.8a2 2 0 0 1-2 2H8.6l-2.9 2.6v-2.6h-1.2a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M27.5 6.4h-8.6a2 2 0 0 0-2 2v3.8a2 2 0 0 0 2 2h4.5l2.9 2.6v-2.6h1.2a2 2 0 0 0 2-2V8.4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.1" cy="18.6" r="3.1" fill="currentColor"/><path d="M2.4 29.6c0-3.9 2.3-6.3 5.3-6.3s5.3 2.4 5.3 6.3z" fill="currentColor"/><circle cx="22.9" cy="20.4" r="3.1" fill="currentColor"/><path d="M29.6 29.6c0-3.6-2.3-5.6-5.3-5.6s-5.3 2-5.3 5.6z" fill="currentColor"/></svg></div>
+      <div>
+        <h1>AI Investment Committee</h1>
+        <p class="tag">GPT, Gemini and Claude debate a stock. Claude judges blind.</p>
+      </div>
+    </div>
+    <form id="convene-form" class="convene" autocomplete="off">
+      <label class="field">
+        <span>Ticker</span>
+        <input id="ticker" name="ticker" placeholder="AAPL" maxlength="10" required />
+      </label>
+      <label class="field">
+        <span>Mandate</span>
+        <select id="mandate" name="mandate">
+          <option value="balanced">Balanced</option>
+          <option value="growth">Growth</option>
+          <option value="value">Value</option>
+          <option value="income">Income</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Analysts</span>
+        <select id="seating" name="seating">
+          <option value="gpt-gemini">GPT Bull · Gemini Bear</option>
+          <option value="gemini-gpt">Gemini Bull · GPT Bear</option>
+          <option value="gemini-bull">Gemini Bull · Claude Bear</option>
+          <option value="gemini-bear">Claude Bull · Gemini Bear</option>
+          <option value="gpt-bull">GPT Bull · Claude Bear</option>
+          <option value="gpt-bear">Claude Bull · GPT Bear</option>
+          <option value="claude-only">Claude · Claude</option>
+        </select>
+      </label>
+      <button id="convene-btn" type="submit">Convene committee</button>
+    </form>
+  </header>
+
+  <div class="quickbar" id="quickbar">
+    <span>Quick picks</span>
+    <button type="button" data-t="AAPL">AAPL</button>
+    <button type="button" data-t="NVDA">NVDA</button>
+    <button type="button" data-t="MSFT">MSFT</button>
+    <button type="button" data-t="TSLA">TSLA</button>
+    <button type="button" data-t="JPM">JPM</button>
+    <button type="button" data-t="KO">KO</button>
+    <a class="results-link" href="/results.html">View results →</a>
+  </div>
+
+  <div id="demo-banner" class="banner" hidden></div>
+  <div id="error" class="banner error" hidden></div>
+
+  <main>
+    <!-- Empty state -->
+    <section id="intro" class="intro">
+      <div class="seats">
+        <div class="seat bull"><div class="avatar">AL</div><b>Avery Lang</b><span>Bull Analyst</span><p>Builds the strongest honest case to own it.</p></div>
+        <div class="seat bear"><div class="avatar">MR</div><b>Morgan Reyes</b><span>Bear Analyst</span><p>Hunts for what the bulls are ignoring.</p></div>
+        <div class="seat risk"><div class="avatar">DO</div><b>Dana Okafor</b><span>Chief Risk Officer</span><p>Judges the evidence, sizes the risk.</p></div>
+        <div class="seat pm"><div class="avatar">JP</div><b>Jordan Pierce</b><span>Portfolio Manager</span><p>Weighs it all and makes the call.</p></div>
+      </div>
+      <ol class="how">
+        <li><b>Opening statements</b> — Bull and Bear argue from the same live market data, each seat a different AI model.</li>
+        <li><b>Rebuttals</b> — each attacks the other's weakest points and concedes what's valid.</li>
+        <li><b>Risk review</b> — the CRO scores the arguments, builds scenarios, caps position size. A blind Compliance Officer fact-checks every figure.</li>
+        <li><b>Decision</b> — the PM issues a structured memo. The judges never learn which model argued which side.</li>
+      </ol>
+    </section>
+
+    <!-- Company data strip -->
+    <section id="company" class="company" hidden></section>
+
+    <!-- Progress -->
+    <nav id="stepper" class="stepper" hidden>
+      <div class="step" data-phase="opening"><i></i>Opening statements</div>
+      <div class="step" data-phase="rebuttal"><i></i>Rebuttals</div>
+      <div class="step" data-phase="risk"><i></i>Risk review</div>
+      <div class="step" data-phase="decision"><i></i>Decision</div>
+    </nav>
+
+    <section id="feed" class="feed"></section>
+
+    <section id="memo" class="memo" hidden></section>
+  </main>
+
+  <footer class="foot">
+    Educational simulation for a FinTech &amp; AI Applications course. Not investment advice. AI agents can be wrong — verify everything.
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
